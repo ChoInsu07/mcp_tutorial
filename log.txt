@@ -1,0 +1,33 @@
+=== MCP 사용자 정의 툴 개발 경험 기록 ===
+
+날짜: 2026-05-13
+개발자: 조인수
+
+---
+
+1단계: MCP 서버 생성
+- server.js에 @modelcontextprotocol/sdk 사용
+- 기존 add 툴에 reverse 툴 추가
+- reverse: 문자열을 입력받아 뒤집어 반환하는 함수
+- MCP 표준 규격(stdio transport) 준수
+
+2단계: 로컬 디버그
+- tools/list 요청으로 reverse 툴 등록 확인
+- tools/call 요청으로 reverse("hello") → "olleh" 정상 동작 확인
+- reverse("안녕하세요.저는 조인수입니다.") → ".다니입수인조 는저.요세하녕안" 정상 동작 확인
+- stderr에 "툴사용" 로그 출력하여 호출 추적 가능
+
+3단계: opencode에 MCP 서버 연결
+- opencode 설정 파일에 local MCP 서버 등록
+- command: ["node", "server.js"] 방식으로 연결
+
+4단계: opencode에서 MCP 툴 호출
+- opencode 세션 내에서 reverse 툴 호출
+- "안녕하세요.저는 조인수입니다." → ".다니입수인조 는저.요세하녕안" 결과 확인
+- add 툴도 정상 동작 확인 (add(5,7) → 12)
+
+5단계: GitHub 업로드
+- 새 GitHub 저장소 생성
+- 서버 코드 및 log.txt 푸시
+
+=== 완료 ===
