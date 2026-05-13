@@ -30,4 +30,41 @@
 - 새 GitHub 저장소 생성
 - 서버 코드 및 log.txt 푸시
 
+=== Shell 기록 ===
+
+# 초기 프로젝트 설정
+pip install uv
+uv venv && source .venv/bin/activate
+uv pip install mcp
+touch server.py
+nano server.py
+git init
+git remote add origin https://github.com/ChoInsu07/mcp_tutorial.git
+git add .
+git commit -m "init mcp project"
+git branch -M main
+git push -u origin main
+
+# Express 서버 테스트
+npm install express
+node server.js
+
+# MCP SDK 설치
+npm install @modelcontextprotocol/sdk
+rm server.py
+
+# MCP 서버 디버그 (add)
+echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | node server.js
+echo '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"add","arguments":{"a":5,"b":7}}}' | node server.js
+
+# reverse 툴 추가 후 디버그
+echo '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"reverse","arguments":{"text":"hello"}}}' | node server.js
+echo '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"reverse","arguments":{"text":"안녕하세요"}}}' | node server.js
+echo '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"reverse","arguments":{"text":"안녕하세요.저는 조인수입니다."}}}' | node server.js
+
+# Git 푸시
+git add -A
+git commit -m "feat: add reverse MCP tool and log.txt"
+git push origin main
+
 === 완료 ===
